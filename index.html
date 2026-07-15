@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <!-- スマホでアプリのように表示するための設定 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>アホになるクリッカー</title>
+    <!-- アプリ化するためのマニフェストファイルを読み込み -->
+    <link rel="manifest" href="manifest.json">
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f8ff;
+            user-select: none; /* テキスト選択を無効化 */
+            touch-action: manipulation; /* スマホのダブルタップズームを無効化 */
+        }
+        #counter-container {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #counter {
+            font-size: 80px;
+            font-weight: bold;
+            color: #333;
+            transition: all 0.1s ease; /* アニメーションの滑らかさ */
+        }
+        /* 3の倍数の時（アホになった時）のスタイル */
+        .aho {
+            color: red !important;
+            transform: scale(1.4) rotate(15deg);
+            text-shadow: 3px 3px 5px rgba(0,0,0,0.2);
+        }
+        .face {
+            font-size: 50px;
+            margin: 20px 0 50px 0;
+        }
+        #click-btn {
+            padding: 20px 60px;
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            background-color: #007bff;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+        #click-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="counter-container">
+        <div id="counter">0</div>
+    </div>
+    
+    <!-- 顔文字の表示エリア -->
+    <div class="face" id="face">(・ω・)</div>
+
+    <button id="click-btn">押す！</button>
+
+    <script>
+        let count = 0;
+        const counterEl = document.getElementById('counter');
+        const faceEl = document.getElementById('face');
+        const btn = document.getElementById('click-btn');
+
+        // ボタンが押された時の処理
+        btn.addEventListener('click', () => {
+            count++; // カウントを1増やす
+            counterEl.innerText = count;
+
+            // 3で割った余りが0（つまり3の倍数）かどうかを判定
+            if (count % 3 === 0) {
+                // アホになる
+                counterEl.classList.add('aho');
+                faceEl.innerText = "🤪 ｱﾋｬ!";
+            } else {
+                // 通常に戻る
+                counterEl.classList.remove('aho');
+                faceEl.innerText = "(・ω・)";
+            }
+        });
+    </script>
+</body>
+</html>
